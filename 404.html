@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<!--
+  © 2025 Izrada Sajtova RS – https://izrada-sajtova-rs.com
+  Sva prava zadržana. / All rights reserved.
+  Dizajn, kod, tekstovi i grafika ovog sajta zaštićeni su autorskim pravom.
+  Kopiranje ili korišćenje bez pisane saglasnosti nije dozvoljeno.
+  The design, code, text and graphics of this website are protected by copyright.
+  Copying or use without written permission is not allowed.
+-->
+<html lang="sr">
+<head>
+    <meta charset="UTF-8">
+  <meta name="robots" content="noindex, follow">
+  <meta name="googlebot" content="noindex, follow">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>404 - Stranica nije pronađena | Page Not Found</title>
+    <link rel="icon" type="image/x-icon" href="/favicon.ico">
+    <link rel="stylesheet" href="/css/style.css">
+<!-- Event snippet for Click to call conversion page
+In your html page, add the snippet and call gtag_report_conversion when someone clicks on the chosen link or button. -->
+<script>
+function gtag_report_conversion(url) {
+  var callback = function () {
+    if (typeof(url) != 'undefined') {
+      window.location = url;
+    }
+  };
+  gtag('event', 'conversion', {
+      'send_to': 'AW-18141607037/JePsCOeFsqgcEP3oy8pD',
+      'event_callback': callback
+  });
+  return false;
+}
+</script>
+</head>
+<body>
+    <div class="error-page container">
+        <h1>404</h1>
+        <h2>Stranica nije pronađena</h2>
+        <p>Stranica koju tražite ne postoji ili je premeštena.</p>
+        <a href="/" class="button">Povratak na početnu</a>
+    </div>
+    <div class="error-page container" lang="en">
+        <h2>Page not found</h2>
+        <p>The page you are looking for does not exist or has been moved.</p>
+        <a href="/en/" class="button">Back to the homepage</a>
+    </div>
+    <script>
+  let googleTagLoaded = false;
+
+  function loadGoogleTag() {
+    if (googleTagLoaded) return;
+    googleTagLoaded = true;
+
+    const script = document.createElement('script');
+    script.async = true;
+    script.src = 'https://www.googletagmanager.com/gtag/js?id=G-TLJFZZKZF5';
+    document.head.appendChild(script);
+
+    window.dataLayer = window.dataLayer || [];
+    window.gtag = function () {
+      dataLayer.push(arguments);
+    };
+
+    gtag('js', new Date());
+
+    // Google Analytics
+    gtag('config', 'G-TLJFZZKZF5');
+
+    // Google Ads
+    gtag('config', 'AW-18141607037');
+  }
+
+  // Google tag ne sme da blokira glavnu nit dok traju hero animacije: ucitava se tek posle ~4s od otvaranja strane,
+  // kada stranica miruje (cak i ako je korisnik odmah pomerio misa ili skrolovao).
+  let googleTagScheduled = false;
+  function scheduleGoogleTag() {
+    if (googleTagLoaded || googleTagScheduled) return;
+    googleTagScheduled = true;
+    const wait = Math.max(0, 4000 - performance.now());
+    setTimeout(function () {
+      if ('requestIdleCallback' in window) {
+        requestIdleCallback(loadGoogleTag, { timeout: 2000 });
+      } else {
+        loadGoogleTag();
+      }
+    }, wait);
+  }
+
+  ['scroll', 'mousemove', 'touchstart', 'click'].forEach(function (evt) {
+    window.addEventListener(evt, scheduleGoogleTag, { once: true, passive: true });
+  });
+
+  window.addEventListener('load', function () {
+    setTimeout(scheduleGoogleTag, 1000);
+  });
+
+  function gtag_report_conversion(url) {
+    const callback = function () {
+      if (typeof url !== 'undefined') {
+        window.location = url;
+      }
+    };
+
+    if (typeof gtag === 'function') {
+      gtag('event', 'conversion', {
+        'send_to': 'AW-18141607037/JePsCOeFsqgcEP3oy8pD',
+        'event_callback': callback,
+        'event_timeout': 1500
+      });
+
+      return false;
+    }
+
+    callback();
+    return false;
+  }
+</script>
+<script>
+// kursor: bela tacka (samo mis sa preciznim pokazivacem); na linkovima i dugmadi se uveca i postaje poluprovidna
+(function () {
+  if (!window.matchMedia || !matchMedia('(hover: hover) and (pointer: fine)').matches) return;
+  var dot = document.createElement('div');
+  dot.className = 'cursor-dot';
+  dot.setAttribute('aria-hidden', 'true');
+  document.body.appendChild(dot);
+  var root = document.documentElement, x = 0, y = 0, raf = 0;
+  var LINK = 'a,button,summary,label,select,[role="button"],.button,.open-nav-menu,.close-nav-menu,.faq-question,.filter-btn,.music-toggle,input[type="submit"],input[type="button"],input[type="checkbox"],input[type="radio"]';
+  var TEXT = 'input:not([type="submit"]):not([type="button"]):not([type="checkbox"]):not([type="radio"]),textarea,iframe';
+  function paint() { raf = 0; dot.style.transform = 'translate3d(' + x + 'px,' + y + 'px,0)'; }
+  document.addEventListener('mousemove', function (e) {
+    x = e.clientX; y = e.clientY;
+    if (!raf) raf = requestAnimationFrame(paint);
+    root.classList.add('has-dot-cursor');
+    var t = e.target;
+    dot.classList.toggle('on', !(t.closest && t.closest(TEXT)));
+    dot.classList.toggle('link', !!(t.closest && t.closest(LINK)));
+  }, { passive: true });
+  document.addEventListener('mouseout', function (e) {
+    if (!e.relatedTarget || e.relatedTarget.tagName === 'IFRAME') dot.classList.remove('on');
+  }, { passive: true });
+})();
+</script>
+</body>
+</html>
